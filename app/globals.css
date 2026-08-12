@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+@font-face {
+  font-family: "DotMatrix";
+  src: url("/fonts/DOTMATRI.TTF") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --color-white: #ffffff;
+  --color-grey-light: #f5f5f5;
+  --color-grey-divider: #eaeaea;
+  --color-black: #0a0a0a;
+  --color-text-secondary: #6b6b6b;
+  --color-olive: #6b7d3c;
+  --color-olive-dark: #4f5a2a;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-dot: "DotMatrix", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ─── Engineering Background System ────────────────────────────────────────
+   Layering order (top → bottom):
+     1. Radial edge vignette  — fades pattern at bounds, preserves readability
+     2. Sparse olive nodes    — 160 × 160 px, offset to sit inside grid cells
+     3. Vertical hairlines    — 80 × 80 px grid
+     4. Horizontal hairlines  — 80 × 80 px grid
+   Base color: #FFFFFF
+
+   Override --eng-vignette-rgb to match a grey section background:
+     .engineering-bg { --eng-vignette-rgb: 245, 245, 245; }
+   ────────────────────────────────────────────────────────────────────────── */
+.engineering-bg {
+  --eng-vignette-rgb: 255, 255, 255;
+
+  background-color: #ffffff;
+  background-image:
+    /* 1. Vignette — soft radial fade to background color at all edges */
+    radial-gradient(
+      ellipse 90% 85% at 50% 42%,
+      transparent 38%,
+      rgba(var(--eng-vignette-rgb), 0.96) 92%
+    ),
+    /* 2. Olive nodes — sparse, one per every-other grid cell */
+    radial-gradient(circle, rgba(107, 125, 60, 0.12) 1px, transparent 1px),
+    /* 3. Vertical hairlines */
+    linear-gradient(90deg, rgba(10, 10, 10, 0.04) 1px, transparent 1px),
+    /* 4. Horizontal hairlines */
+    linear-gradient(rgba(10, 10, 10, 0.04) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    160px 160px,
+    80px 80px,
+    80px 80px;
+  background-position:
+    0 0,
+    80px 80px,
+    0 0,
+    0 0;
+  background-repeat: no-repeat, repeat, repeat, repeat;
+  animation: grid-drift 40s linear infinite;
+  will-change: background-position;
+}
+
+@keyframes grid-drift {
+  from {
+    background-position:
+      0 0,
+      80px 80px,
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      0 0,
+      240px 240px,
+      80px 80px,
+      80px 80px;
+  }
+}
+
+/* Tablet — remove nodes, keep grid */
+@media (max-width: 1023px) {
+  .engineering-bg {
+    background-image:
+      radial-gradient(
+        ellipse 90% 85% at 50% 42%,
+        transparent 38%,
+        rgba(var(--eng-vignette-rgb), 0.96) 92%
+      ),
+      linear-gradient(90deg, rgba(10, 10, 10, 0.035) 1px, transparent 1px),
+      linear-gradient(rgba(10, 10, 10, 0.035) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      80px 80px,
+      80px 80px;
+    background-position:
+      0 0,
+      0 0,
+      0 0;
+    background-repeat: no-repeat, repeat, repeat;
+    animation: grid-drift-tablet 40s linear infinite;
+  }
+}
+
+@keyframes grid-drift-tablet {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 80px 80px, 80px 80px;
+  }
+}
+
+/* Mobile — minimal grid only, no vignette, increased spacing */
+@media (max-width: 767px) {
+  .engineering-bg {
+    background-image:
+      linear-gradient(90deg, rgba(10, 10, 10, 0.025) 1px, transparent 1px),
+      linear-gradient(rgba(10, 10, 10, 0.025) 1px, transparent 1px);
+    background-size:
+      100px 100px,
+      100px 100px;
+    background-position:
+      0 0,
+      0 0;
+    background-repeat: repeat, repeat;
+    animation: grid-drift-mobile 40s linear infinite;
+  }
+}
+
+@keyframes grid-drift-mobile {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 100px 100px, 100px 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engineering-bg {
+    animation: none;
+  }
+}
+
+.animate-hero-in {
+  animation: hero-in 700ms ease-out both;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-in {
+    animation: none;
+  }
+}
