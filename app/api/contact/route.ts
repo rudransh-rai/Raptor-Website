@@ -57,6 +57,13 @@ function looksLikeSpam(message: string): boolean {
 
 export async function POST(request: NextRequest) {
   // ── IP extraction ──────────────────────────────────────────────────────────
+  // Trusts x-forwarded-for as set by the hosting platform's edge network.
+  // Safe on Vercel — its edge overwrites this header and never forwards a
+  // client-supplied value. If this is ever self-hosted behind a different
+  // (or no) reverse proxy, this header becomes client-controlled and the
+  // rate limit below can be trivially bypassed by rotating it — the proxy
+  // must be configured to strip incoming x-forwarded-for before it reaches
+  // this app, or this should read a different, proxy-verified source.
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     request.headers.get("x-real-ip") ??

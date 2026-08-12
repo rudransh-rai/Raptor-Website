@@ -1,17 +1,28 @@
 import type { ContactFormData } from "@/lib/validations/contact";
 
+// All values below come from an unauthenticated public form — every one of
+// them must be escaped before landing in this HTML email.
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function row(label: string, value: string | undefined) {
   if (!value) return "";
   return `
     <tr>
       <td style="padding:10px 0;border-bottom:1px solid #EAEAEA;width:140px;vertical-align:top;">
         <span style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#6B7D3C;">
-          ${label}
+          ${escapeHtml(label)}
         </span>
       </td>
       <td style="padding:10px 0 10px 24px;border-bottom:1px solid #EAEAEA;vertical-align:top;">
         <span style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:14px;color:#111111;line-height:1.6;">
-          ${value}
+          ${escapeHtml(value)}
         </span>
       </td>
     </tr>`;
@@ -23,7 +34,7 @@ export function buildContactEmail(data: ContactFormData, submittedAt: string): s
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>New Website Inquiry — ${data.fullName}</title>
+  <title>New Website Inquiry — ${escapeHtml(data.fullName)}</title>
 </head>
 <body style="margin:0;padding:0;background:#F5F5F5;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#F5F5F5;padding:40px 16px;">
@@ -71,7 +82,7 @@ export function buildContactEmail(data: ContactFormData, submittedAt: string): s
               </p>
               <div style="background:#F5F5F5;border-left:3px solid #6B7D3C;padding:16px 20px;">
                 <p style="margin:0;font-size:14px;color:#111111;line-height:1.7;white-space:pre-wrap;">
-                  ${data.message.replace(/</g, "&lt;").replace(/>/g, "&gt;")}
+                  ${escapeHtml(data.message)}
                 </p>
               </div>
             </td>
@@ -81,10 +92,10 @@ export function buildContactEmail(data: ContactFormData, submittedAt: string): s
           <tr>
             <td style="padding:0 36px 36px;">
               <a
-                href="mailto:${data.email}"
+                href="mailto:${escapeHtml(data.email)}"
                 style="display:inline-block;background:#6B7D3C;color:#FFFFFF;font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;padding:14px 24px;"
               >
-                REPLY TO ${data.fullName.toUpperCase()} →
+                REPLY TO ${escapeHtml(data.fullName.toUpperCase())} →
               </a>
             </td>
           </tr>

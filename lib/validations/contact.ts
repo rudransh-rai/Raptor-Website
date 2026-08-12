@@ -4,7 +4,8 @@ export const contactSchema = z.object({
   fullName: z
     .string()
     .min(2, "Name must be at least 2 characters")
-    .max(100, "Name must be under 100 characters"),
+    .max(100, "Name must be under 100 characters")
+    .regex(/^[^\r\n]*$/, "Name cannot contain line breaks"),
 
   email: z
     .string()
@@ -13,7 +14,8 @@ export const contactSchema = z.object({
   company: z
     .string()
     .min(1, "Company name is required")
-    .max(100, "Company name must be under 100 characters"),
+    .max(100, "Company name must be under 100 characters")
+    .regex(/^[^\r\n]*$/, "Company name cannot contain line breaks"),
 
   industry: z.enum(
     [
@@ -44,6 +46,7 @@ export const contactSchema = z.object({
   phone: z
     .string()
     .max(30, "Phone number must be under 30 characters")
+    .regex(/^[^\r\n]*$/, "Phone number cannot contain line breaks")
     .optional()
     .or(z.literal("")),
 
