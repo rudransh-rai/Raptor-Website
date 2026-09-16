@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BrainCircuit, Layers, Rocket } from "lucide-react";
 import { Container } from "@/components/Container";
 import { Section } from "@/components/Section";
@@ -97,7 +98,7 @@ export function AboutSection() {
 
           <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             {links.map(({ label, href }) => (
-              <a
+              <Link
                 key={href}
                 href={href}
                 className="inline-flex h-[42px] items-center justify-between gap-4 border border-grey-divider bg-white px-5 font-sans text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap text-black uppercase transition-colors duration-200 hover:border-olive hover:text-olive-dark"
@@ -106,7 +107,7 @@ export function AboutSection() {
                 <span className="text-base leading-none" aria-hidden="true">
                   &rarr;
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
         </Container>

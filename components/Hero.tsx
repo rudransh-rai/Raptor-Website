@@ -178,7 +178,7 @@ export function Hero() {
                 </span>
               </StartProjectButton>
               <a
-                href="#solutions"
+                href="#capabilities"
                 className="inline-flex h-[42px] w-full items-center justify-between border border-black/55 bg-white px-6 font-sans text-[11px] font-medium tracking-[0.18em] whitespace-nowrap text-black uppercase transition-colors duration-200 hover:border-olive hover:text-olive-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-dark sm:w-[224px]"
               >
                 <span>EXPLORE SOLUTIONS</span>

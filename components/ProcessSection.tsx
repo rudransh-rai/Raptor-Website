@@ -72,7 +72,14 @@ const nodePositions = [
 const curvePath =
   "M 96 245 C 160 229,224 156,288 150 C 352 160,416 216,480 210 C 544 194,608 121,672 115 C 736 125,800 165,864 175";
 
-export function ProcessSection() {
+type ProcessSectionProps = {
+  /** The dedicated /process page owns the page's single h1; on the
+   *  homepage this section sits below the Hero's h1, so it stays h2. */
+  headingLevel?: "h1" | "h2";
+};
+
+export function ProcessSection({ headingLevel = "h2" }: ProcessSectionProps) {
+  const Heading = headingLevel;
   return (
     <Section background="grey-light">
       <Container>
@@ -82,11 +89,11 @@ export function ProcessSection() {
             OUR PROCESS
           </p>
 
-          <h2 className="mt-5 font-dot text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.9] text-black">
+          <Heading className="mt-5 font-dot text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.9] text-black">
             A PROVEN PROCESS.
             <br />
             <span className="text-olive">MEASURABLE RESULTS.</span>
-          </h2>
+          </Heading>
 
           <div className="mt-9 h-px w-12 bg-olive" aria-hidden="true" />
 

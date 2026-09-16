@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   CalendarDays,
   HeartHandshake,
@@ -76,13 +77,13 @@ export function ContactInfoStrip() {
           <span>Available Worldwide</span>
         </div>
 
-        <a
-          href="#contact"
+        <Link
+          href="/#contact"
           className="inline-flex h-[40px] items-center gap-3 border border-olive bg-olive px-5 font-sans text-[10px] font-semibold tracking-[0.14em] whitespace-nowrap text-white uppercase transition-colors duration-200 hover:border-olive-dark hover:bg-olive-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-olive-dark"
         >
           <CalendarDays className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           <span>BOOK A MEETING</span>
-        </a>
+        </Link>
       </div>
     </div>
   );

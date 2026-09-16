@@ -103,8 +103,15 @@ const CAPABILITIES = [
   },
 ];
 
-export function CapabilitiesSection() {
+type CapabilitiesSectionProps = {
+  /** The dedicated /capabilities page owns the page's single h1; on the
+   *  homepage this section sits below the Hero's h1, so it stays h2. */
+  headingLevel?: "h1" | "h2";
+};
+
+export function CapabilitiesSection({ headingLevel = "h2" }: CapabilitiesSectionProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const Heading = headingLevel;
 
   const isExpanded = activeIndex !== null;
   const expandedRef = useRef<HTMLDivElement>(null);
@@ -132,9 +139,9 @@ export function CapabilitiesSection() {
           <p className="font-sans text-[11px] font-semibold tracking-[0.18em] text-olive uppercase">
             WHAT WE BUILD
           </p>
-          <h2 className="mt-5 font-dot text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.9] text-black">
+          <Heading className="mt-5 font-dot text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.9] text-black">
             CAPABILITIES
-          </h2>
+          </Heading>
           <div className="mt-9 h-px w-12 bg-olive" aria-hidden="true" />
         </div>
 

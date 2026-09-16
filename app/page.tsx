@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { AgricultureSection } from "@/components/AgricultureSection";
 import { CapabilitiesSection } from "@/components/CapabilitiesSection";
@@ -8,6 +9,11 @@ import { IoTDroneSection } from "@/components/IoTDroneSection";
 import { CTASection } from "@/components/CTASection";
 import { ProcessSection } from "@/components/ProcessSection";
 import { RetailSection } from "@/components/RetailSection";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { url: "/" },
+};
 
 export default function Home() {
   return (

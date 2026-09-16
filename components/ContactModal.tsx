@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { useContactModal } from "@/context/contact-modal";
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -8,15 +8,22 @@ import { ContactValueProps, ContactInfoStrip } from "@/components/ContactExtras"
 
 export function ContactModal() {
   const { isOpen, close } = useContactModal();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
+
+    triggerRef.current = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus();
+
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      triggerRef.current?.focus();
     };
   }, [isOpen, close]);
 
@@ -38,10 +45,12 @@ export function ContactModal() {
 
       {/* Card */}
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label="Contact Raptor Technologies"
-        className={`relative w-full max-w-xl max-h-[90vh] overflow-y-auto transition-all duration-200 ${
+        className={`relative w-full max-w-xl max-h-[90vh] overflow-y-auto outline-none transition-all duration-200 ${
           isOpen ? "scale-100 opacity-100" : "scale-95 opacity-0"
         }`}
       >
